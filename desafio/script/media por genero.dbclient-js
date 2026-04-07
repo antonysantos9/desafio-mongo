@@ -1,0 +1,11 @@
+// Active: 1775581581987@@db_antony@null@sample_mflix
+db("sample_mflix").collection("movies").aggregate([
+  { $unwind: "$genres" },
+  {
+    $group: {
+      _id: "$genres",
+      avgRating: { $avg: "$imdb.rating" }
+    }
+  },
+  { $sort: { avgRating: -1 } }
+])

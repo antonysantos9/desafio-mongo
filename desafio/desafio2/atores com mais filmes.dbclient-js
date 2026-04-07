@@ -1,0 +1,12 @@
+// Active: 1775581581987@@db_antony@null@sample_mflix
+db("sample_mflix").collection("movies").aggregate([
+  { $unwind: "$cast" },
+  {
+    $group: {
+      _id: "$cast",
+      totalFilmes: { $sum: 1 }
+    }
+  },
+  { $sort: { totalFilmes: -1 } },
+  { $limit: 5 }
+])
